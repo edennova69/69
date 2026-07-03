@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mačor TikToka 2026 – Tabela</title>
+<style>
+:root {
+  --gold:#d9aa3a;
+  --dark:#111;
+  --line:#222;
+  --paper:#fff;
+}
+body {
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#e9e9e9;
+  color:#111;
+}
+.page {
+  max-width:1200px;
+  margin:0 auto;
+  background:var(--paper);
+  min-height:100vh;
+  padding:12px;
+}
+h1 {
+  text-align:center;
+  font-size:20px;
+  margin:4px 0 2px;
+}
+.subtitle {
+  text-align:center;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.controls {
+  display:flex;
+  gap:8px;
+  position:sticky;
+  top:0;
+  background:white;
+  padding:8px 0;
+  z-index:20;
+  border-bottom:2px solid #ddd;
+}
+button {
+  flex:1;
+  padding:12px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:15px;
+}
+.primary { background:var(--gold); color:#000; }
+.secondary { background:#111; color:#fff; }
+.table-wrap {
+  overflow:auto;
+  border:1px solid #111;
+  max-height:68vh;
+}
+table {
+  border-collapse:collapse;
+  width:max-content;
+  min-width:100%;
+  font-size:12px;
+}
+th, td {
+  border:1px solid #111;
+  padding:3px;
+  text-align:center;
+  height:32px;
+  background:#fff;
+}
+th {
+  background:#d9d9d9;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+td.num, th.num {
+  position:sticky;
+  left:0;
+  z-index:4;
+  background:#eee;
+  min-width:28px;
+}
+td.name, th.name {
+  position:sticky;
+  left:35px;
+  z-index:4;
+  background:#fff;
+  text-align:left;
+  min-width:155px;
+  max-width:155px;
+  font-weight:bold;
+}
+th.name { background:#d9d9d9; z-index:6; }
+th.num { z-index:6; }
+input {
+  width:46px;
+  height:28px;
+  border:1px solid #999;
+  border-radius:4px;
+  text-align:center;
+  font-size:15px;
+  box-sizing:border-box;
+}
+.calc {
+  min-width:42px;
+  font-weight:bold;
+  background:#fafafa;
+}
+.total {
+  background:#fff5d6;
+  color:#000;
+}
+.legend {
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px 16px;
+  font-size:14px;
+}
+.legend input {
+  width:100%;
+  text-align:left;
+  padding-left:8px;
+}
+.results {
+  margin-top:14px;
+}
+.results h2 {
+  font-size:18px;
+  margin-bottom:6px;
+}
+.note {
+  font-size:12px;
+  color:#555;
+  margin:8px 0;
+}
+@media print {
+  body { background:white; }
+  .controls,.note { display:none; }
+  .page { max-width:none; padding:4px; }
+  .table-wrap { overflow:visible; max-height:none; }
+  input { border:0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>MAČOR TIKTOKA 2026 – ZAPISNIK SUPERVIZORA by <span style="color:#ff4fa3;">EDEN</span> <span style="color:#66ccff;">NOVA</span> </h1>
+<div class="subtitle">Anketa + Giftovi + Žiri</div>
+
+<div class="controls">
+  <button class="primary" onclick="calculate()">IZRAČUNAJ</button>
+  <button class="secondary" onclick="clearAll()">OBRIŠI</button>
+</div>
+
+<div class="note"><b><i>BITNA NAPOMENA </i>Na telefonu pomeraj tabelu levo-desno prstom. Imena kandidata ostaju zalepljena sa leve strane. U slucaju neresenog rezultata u giftovima, anketi ili glasovima organizovati baraz i pobedniku povecati zbir za 0.1pt ... Na primer ako dva kandidata imaju 46 pobedniku baraza upisati 46.1</b></div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th class="num">#</th>
+<th class="name">Kandidat</th>
+<th>Anketa</th>
+<th>Bod.</th>
+<th>Giftovi</th>
+<th>Bod.</th>
+<th>Ž1</th>
+<th>Ž2</th>
+<th>Ž3</th>
+<th>Ž4</th>
+<th>Ž5</th>
+<th>Ž6</th>
+<th>Ž7</th>
+<th>Uk.</th>
+<th>Bod.</th>
+<th>Ukupno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="num">1</td>
+<td class="name">Sone Šverc Komerc</td>
+<td><input id="a1" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab1">0</td>
+<td><input id="g1" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb1">0</td>
+<td><input id="z1_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z1_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu1">0</td>
+<td class="calc" id="zb1">0</td>
+<td class="calc total" id="tot1">0</td>
+</tr>
+<tr>
+<td class="num">2</td>
+<td class="name">Mićko</td>
+<td><input id="a2" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab2">0</td>
+<td><input id="g2" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb2">0</td>
+<td><input id="z2_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z2_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu2">0</td>
+<td class="calc" id="zb2">0</td>
+<td class="calc total" id="tot2">0</td>
+</tr>
+<tr>
+<td class="num">3</td>
+<td class="name">Mali Pauk</td>
+<td><input id="a3" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab3">0</td>
+<td><input id="g3" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb3">0</td>
+<td><input id="z3_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z3_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu3">0</td>
+<td class="calc" id="zb3">0</td>
+<td class="calc total" id="tot3">0</td>
+</tr>
+<tr>
+<td class="num">4</td>
+<td class="name">Igor VU94 Crna Ovca</td>
+<td><input id="a4" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab4">0</td>
+<td><input id="g4" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb4">0</td>
+<td><input id="z4_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z4_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu4">0</td>
+<td class="calc" id="zb4">0</td>
+<td class="calc total" id="tot4">0</td>
+</tr>
+<tr>
+<td class="num">5</td>
+<td class="name">Silard</td>
+<td><input id="a5" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab5">0</td>
+<td><input id="g5" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb5">0</td>
+<td><input id="z5_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z5_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu5">0</td>
+<td class="calc" id="zb5">0</td>
+<td class="calc total" id="tot5">0</td>
+</tr>
+<tr>
+<td class="num">6</td>
+<td class="name">Brada 015</td>
+<td><input id="a6" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab6">0</td>
+<td><input id="g6" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb6">0</td>
+<td><input id="z6_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z6_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu6">0</td>
+<td class="calc" id="zb6">0</td>
+<td class="calc total" id="tot6">0</td>
+</tr>
+<tr>
+<td class="num">7</td>
+<td class="name">Jasko</td>
+<td><input id="a7" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab7">0</td>
+<td><input id="g7" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb7">0</td>
+<td><input id="z7_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z7_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu7">0</td>
+<td class="calc" id="zb7">0</td>
+<td class="calc total" id="tot7">0</td>
+</tr>
+<tr>
+<td class="num">8</td>
+<td class="name">Vladar</td>
+<td><input id="a8" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab8">0</td>
+<td><input id="g8" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb8">0</td>
+<td><input id="z8_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z8_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu8">0</td>
+<td class="calc" id="zb8">0</td>
+<td class="calc total" id="tot8">0</td>
+</tr>
+<tr>
+<td class="num">9</td>
+<td class="name">Gazda</td>
+<td><input id="a9" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab9">0</td>
+<td><input id="g9" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb9">0</td>
+<td><input id="z9_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z9_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu9">0</td>
+<td class="calc" id="zb9">0</td>
+<td class="calc total" id="tot9">0</td>
+</tr>
+<tr>
+<td class="num">10</td>
+<td class="name">Carlos Šakal</td>
+<td><input id="a10" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab10">0</td>
+<td><input id="g10" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb10">0</td>
+<td><input id="z10_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z10_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu10">0</td>
+<td class="calc" id="zb10">0</td>
+<td class="calc total" id="tot10">0</td>
+</tr>
+<tr>
+<td class="num">11</td>
+<td class="name">Toto</td>
+<td><input id="a11" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab11">0</td>
+<td><input id="g11" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb11">0</td>
+<td><input id="z11_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z11_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu11">0</td>
+<td class="calc" id="zb11">0</td>
+<td class="calc total" id="tot11">0</td>
+</tr>
+<tr>
+<td class="num">12</td>
+<td class="name">Coa</td>
+<td><input id="a12" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab12">0</td>
+<td><input id="g12" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb12">0</td>
+<td><input id="z12_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z12_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu12">0</td>
+<td class="calc" id="zb12">0</td>
+<td class="calc total" id="tot12">0</td>
+</tr>
+<tr>
+<td class="num">13</td>
+<td class="name">Bauštelac 92</td>
+<td><input id="a13" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab13">0</td>
+<td><input id="g13" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb13">0</td>
+<td><input id="z13_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z13_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu13">0</td>
+<td class="calc" id="zb13">0</td>
+<td class="calc total" id="tot13">0</td>
+</tr>
+<tr>
+<td class="num">14</td>
+<td class="name">Nenad Familija</td>
+<td><input id="a14" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab14">0</td>
+<td><input id="g14" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb14">0</td>
+<td><input id="z14_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z14_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu14">0</td>
+<td class="calc" id="zb14">0</td>
+<td class="calc total" id="tot14">0</td>
+</tr>
+<tr>
+<td class="num">15</td>
+<td class="name">Meša Dž</td>
+<td><input id="a15" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab15">0</td>
+<td><input id="g15" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb15">0</td>
+<td><input id="z15_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z15_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu15">0</td>
+<td class="calc" id="zb15">0</td>
+<td class="calc total" id="tot15">0</td>
+</tr>
+<tr>
+<td class="num">16</td>
+<td class="name">Biba Kerhana</td>
+<td><input id="a16" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab16">0</td>
+<td><input id="g16" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb16">0</td>
+<td><input id="z16_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z16_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu16">0</td>
+<td class="calc" id="zb16">0</td>
+<td class="calc total" id="tot16">0</td>
+</tr>
+<tr>
+<td class="num">17</td>
+<td class="name">Jasmin G</td>
+<td><input id="a17" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab17">0</td>
+<td><input id="g17" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb17">0</td>
+<td><input id="z17_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z17_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu17">0</td>
+<td class="calc" id="zb17">0</td>
+<td class="calc total" id="tot17">0</td>
+</tr>
+<tr>
+<td class="num">18</td>
+<td class="name">Ranko</td>
+<td><input id="a18" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab18">0</td>
+<td><input id="g18" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb18">0</td>
+<td><input id="z18_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z18_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu18">0</td>
+<td class="calc" id="zb18">0</td>
+<td class="calc total" id="tot18">0</td>
+</tr>
+<tr>
+<td class="num">19</td>
+<td class="name">Marin Kokalo</td>
+<td><input id="a19" inputmode="numeric" type="number"></td>
+<td class="calc" id="ab19">0</td>
+<td><input id="g19" inputmode="numeric" type="number" style="width:90px;"></td>
+<td class="calc" id="gb19">0</td>
+<td><input id="z19_1" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_2" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_3" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_4" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_5" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_6" inputmode="numeric" type="number" min="0" max="10"></td>
+<td><input id="z19_7" inputmode="numeric" type="number" min="0" max="10"></td>
+<td class="calc" id="zu19">0</td>
+<td class="calc" id="zb19">0</td>
+<td class="calc total" id="tot19">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="legend">
+  <div><b>Ž1 =</b> <input id="jn1" placeholder="ime člana žirija"></div>
+  <div><b>Ž2 =</b> <input id="jn2" placeholder="ime člana žirija"></div>
+  <div><b>Ž3 =</b> <input id="jn3" placeholder="ime člana žirija"></div>
+  <div><b>Ž4 =</b> <input id="jn4" placeholder="ime člana žirija"></div>
+  <div><b>Ž5 =</b> <input id="jn5" placeholder="ime člana žirija"></div>
+  <div><b>Ž6 =</b> <input id="jn6" placeholder="ime člana žirija"></div>
+  <div><b>Ž7 =</b> <input id="jn7" placeholder="ime člana žirija"></div>
+</div>
+
+<div class="results">
+<h2>Konačni plasman</h2>
+<div id="ranking">Klikni „IZRAČUNAJ“ kada uneseš rezultate.</div>
+</div>
+</div>
+
+<script>
+const count = 19;
+const names = ['Sone Šverc Komerc', 'Mićko', 'Mali Pauk', 'Igor VU94 Crna Ovca', 'Silard', 'Brada 015', 'Jasko', 'Vladar', 'Gazda', 'Carlos Šakal', 'Toto', 'Coa', 'Bauštelac 92', 'Nenad Familija', 'Meša Dž', 'Biba Kerhana', 'Jasmin G', 'Ranko', 'Marin Kokalo'];
+
+function val(id) {
+  const el = document.getElementById(id);
+  return Number(el.value || 0);
+}
+
+function setText(id, v) {
+  document.getElementById(id).textContent = v;
+}
+
+function assignPoints(rows, field, maxPoints, outField) {
+  const sorted = [...rows].sort((a,b)=>b[field]-a[field]);
+  sorted.forEach((r, idx) => {
+    r[outField] = (idx < maxPoints && r[field] > 0) ? maxPoints - idx : 0;
+  });
+}
+
+function calculate() {
+  let rows = [];
+  for (let i=1; i<=count; i++) {
+    let jury = 0;
+    for (let j=1; j<=7; j++) jury += val(`z${i}_${j}`);
+    rows.push({
+      i:i,
+      name:names[i-1],
+      anketa:val("a"+i),
+      gift:val("g"+i),
+      jury:jury,
+      anketaB:0,
+      giftB:0,
+      juryB:0,
+      total:0
+    });
+  }
+
+  assignPoints(rows, "anketa", 5, "anketaB");
+  assignPoints(rows, "gift", 5, "giftB");
+  assignPoints(rows, "jury", 10, "juryB");
+
+  rows.forEach(r => {
+    r.total = r.anketaB + r.giftB + r.juryB;
+    setText("ab"+r.i, r.anketaB);
+    setText("gb"+r.i, r.giftB);
+    setText("zu"+r.i, r.jury);
+    setText("zb"+r.i, r.juryB);
+    setText("tot"+r.i, r.total);
+  });
+
+  const ranked = [...rows].sort((a,b)=>
+    b.total-a.total || b.anketa-a.anketa || b.gift-a.gift || b.jury-a.jury
+  );
+
+  let html = "<table style='width:100%;min-width:0'><tr><th>Mesto</th><th>Kandidat</th><th>Anketa bod.</th><th>Gift bod.</th><th>Žiri bod.</th><th>Ukupno</th></tr>";
+  ranked.forEach((r,idx)=>{
+    html += `<tr><td>${idx+1}</td><td class="left">${r.name}</td><td>${r.anketaB}</td><td>${r.giftB}</td><td>${r.juryB}</td><td><b>${r.total}</b></td></tr>`;
+  });
+  html += "</table>";
+  document.getElementById("ranking").innerHTML = html;
+}
+
+function clearAll() {
+  if (!confirm("Obrisati sve unete brojeve?")) return;
+  document.querySelectorAll("input").forEach(i=>i.value="");
+  for (let i=1; i<=count; i++) {
+    setText("ab"+i, 0); setText("gb"+i, 0); setText("zu"+i, 0); setText("zb"+i, 0); setText("tot"+i, 0);
+  }
+  document.getElementById("ranking").textContent = "Klikni „IZRAČUNAJ“ kada uneseš rezultate.";
+}
+</script>
+</body>
+</html>
